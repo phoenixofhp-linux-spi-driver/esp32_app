@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ESP32S3 BMP180 Control</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      background-color: #007BFF;
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 10px;
+      background: #e9ecef;
+      border-radius: 5px;
+      min-height: 50px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ESP32S3 BMP180 Control</h1>
+    <button onclick="callEndpoint('/temperature')">Measure temperature</button>
+    <button onclick="callEndpoint('/pressure')">Measure pressure</button>
+    <button onclick="callEndpoint('/altitude')">Measure altitude</button>
+    <button onclick="callEndpoint('/readCalib')">Read Calibration</button>
+    <button onclick="callEndpoint('/calibDebug')">Read Calibration</button>
+    <button onclick="callEndpoint('/student')">Student info</button>
+    <div id="result"></div>
+  </div>
+  <script>
+    function callEndpoint(endpoint) {
+      fetch(endpoint)
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('result').innerText = data;
+        })
+        .catch(error => {
+          document.getElementById('result').innerText = 'Error: ' + error;
+        });
+    }
+  </script>
+</body>
+</html>
